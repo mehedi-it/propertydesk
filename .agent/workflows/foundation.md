@@ -1,0 +1,1 @@
+Use skill stitch-to-nextjs. Read docs/REVIEW.md. Build only the foundation: tailwind theme from design tokens, fonts, i18n files, components/ui, components/layout, lib/nav.ts, lib/format.ts. No pages. Build and stop.
