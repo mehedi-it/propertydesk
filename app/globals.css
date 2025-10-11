@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #00152f;
+  --color-primary-container: #0f2a4a;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #7a92b7;
+  --color-secondary: #7d5800;
+  --color-secondary-container: #febb2b;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #6d4c00;
+  --color-surface: #f8f9ff;
+  --color-surface-dim: #d1daeb;
+  --color-surface-container: #e5eeff;
+  --color-surface-container-high: #e0e9f9;
+  --color-surface-container-highest: #dae3f4;
+  --color-surface-container-low: #eff4ff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-bright: #f8f9ff;
+  --color-surface-variant: #dae3f4;
+  --color-surface-tint: #485f82;
+  --color-on-surface: #131c28;
+  --color-on-surface-variant: #43474e;
+  --color-outline: #74777f;
+  --color-outline-variant: #c4c6cf;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-primary-fixed: #d4e3ff;
+  --color-on-primary-fixed: #001c3a;
+  --color-primary-fixed-dim: #b0c8f0;
+  --color-on-primary-fixed-variant: #304869;
+  --color-secondary-fixed: #ffdea9;
+  --color-secondary-fixed-dim: #febb2b;
+  --color-on-secondary-fixed: #271900;
+  --color-on-secondary-fixed-variant: #5e4100;
+  --color-tertiary: #001337;
+  --color-tertiary-container: #002760;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #548dfe;
+  --color-tertiary-fixed: #d9e2ff;
+  --color-tertiary-fixed-dim: #afc6ff;
+  --color-on-tertiary-fixed: #001944;
+  --color-on-tertiary-fixed-variant: #004299;
+  --color-inverse-primary: #b0c8f0;
+  --color-inverse-surface: #28313d;
+  --color-inverse-on-surface: #eaf1ff;
+  --color-background: #f8f9ff;
+  --color-on-background: #131c28;
+
+  --color-success: #1E8E5A;
+  --color-warning: #E39B1B;
+  --color-danger: #D64545;
+  --color-critical: #9B1C1C;
+  --color-info: #2F6FDE;
+  --color-violet: #7E3AF2;
+  --color-border: #E3E7ED;
+  --color-page-bg: #F4F6F9;
+  --color-card-bg: #FFFFFF;
+  --color-text-primary: #1B2430;
+  --color-text-secondary: #566171;
+  --color-hover-row: #F8FAFC;
+
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 2rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-gutter-mobile: 0.75rem;
+  --spacing-margin: 2rem;
+  --spacing-margin-mobile: 1rem;
+
+  --shadow-level-1: 0 4px 12px -2px rgba(15,42,74,0.06), 0 2px 4px -1px rgba(15,42,74,0.04);
+  --shadow-level-2: 0 12px 32px -4px rgba(15,42,74,0.16);
+
+  --font-sans: var(--font-inter), var(--font-noto-serif-bengali), "Noto Sans Bengali", "Kalpurush", system-ui, sans-serif;
+  --font-bengali: var(--font-noto-serif-bengali), "Noto Sans Bengali", "Kalpurush", serif;
+  --font-serif-bengali: var(--font-noto-serif-bengali), "Noto Sans Bengali", "Kalpurush", serif;
+  --font-headline-xl: var(--font-sans);
+  --font-headline-lg: var(--font-sans);
+  --font-headline-md: var(--font-sans);
+  --font-headline-sm: var(--font-sans);
+  --font-body-lg: var(--font-sans);
+  --font-body-md: var(--font-sans);
+  --font-body-sm: var(--font-sans);
+  --font-label-lg: var(--font-sans);
+  --font-label-md: var(--font-sans);
+  --font-label-sm: var(--font-sans);
+  --font-numerical-data: var(--font-sans);
+
+  --text-headline-xl: 32px;
+  --text-headline-lg: 24px;
+  --text-headline-md: 20px;
+  --text-headline-sm: 18px;
+  --text-body-lg: 16px;
+  --text-body-md: 14px;
+  --text-body-sm: 12px;
+  --text-label-lg: 14px;
+  --text-label-md: 12px;
+  --text-label-sm: 11px;
+  --text-numerical-data: 15px;
+}
+
+body,
+input,
+textarea,
+select,
+button {
+  font-family: var(--font-inter), var(--font-noto-serif-bengali), "Noto Sans Bengali", "Kalpurush", system-ui, sans-serif;
+  background: var(--color-page-bg);
+  color: var(--color-text-primary);
+}
+
+:lang(bn),
+[lang="bn"],
+:lang(bn) body,
+:lang(bn) input,
+:lang(bn) textarea,
+:lang(bn) select,
+:lang(bn) button,
+.font-bengali {
+  font-family: var(--font-noto-serif-bengali), "Noto Sans Bengali", "Kalpurush", system-ui, serif;
+}
+
+:lang(bn) .font-numerical-data,
+[lang="bn"] .font-numerical-data,
+.font-bengali .font-numerical-data {
+  font-family: var(--font-noto-serif-bengali), "Noto Sans Bengali", "Kalpurush", var(--font-inter), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+:lang(bn) .font-headline-xl,
+:lang(bn) .font-headline-lg,
+:lang(bn) .font-headline-md,
+:lang(bn) .font-headline-sm,
+:lang(bn) .font-body-lg,
+:lang(bn) .font-body-md,
+:lang(bn) .font-body-sm,
+:lang(bn) .font-label-lg,
+:lang(bn) .font-label-md,
+:lang(bn) .font-label-sm,
+[lang="bn"] .font-headline-xl,
+[lang="bn"] .font-headline-lg,
+[lang="bn"] .font-headline-md,
+[lang="bn"] .font-headline-sm,
+[lang="bn"] .font-body-lg,
+[lang="bn"] .font-body-md,
+[lang="bn"] .font-body-sm,
+[lang="bn"] .font-label-lg,
+[lang="bn"] .font-label-md,
+[lang="bn"] .font-label-sm {
+  font-family: var(--font-noto-serif-bengali), "Noto Sans Bengali", "Kalpurush", system-ui, serif;
+}
+
+/* Accessibility: Visible focus rings on all interactive elements */
+:focus-visible {
+  outline: 2px solid #2C5E3B;
+  outline-offset: 2px;
+}
+
+/* Material Symbols Outlined font face and class */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url('/fonts/material-symbols-outlined.woff2') format('woff2');
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #2C5E3B;
+  outline-offset: 2px;
+}
+
+/* Route transition animation (fast ~150ms fade + micro-slide) */
+@keyframes routeEnter {
+  from {
+    opacity: 0.85;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-route-enter {
+  animation: routeEnter 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-route-enter {
+    animation: none !important;
+    transform: none !important;
+  }
+}
