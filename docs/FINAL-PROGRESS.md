@@ -1,0 +1,227 @@
+# Final Implementation & Delivery Checklist
+
+Tracking all remaining delivery tasks strictly according to `.agent/rules/project.md` and `docs/requirements.md`.
+
+## Task Checklist
+- [x] **TASK 1 - Visual Content Editor for All Static Text**
+  - [x] Create `lib/content/registry.ts` with complete typed static registry (home, about, contact, header, footer, guides, post, login/register, terms, privacy, SMS templates, metadata) - 84 items
+  - [x] Create database migration for `site_content` (`key`, `lang`, `value`, `updated_by`, `updated_at`) applied to LOCAL D1 (`migrations/0005_site_content.sql`)
+  - [x] Implement `getContent(key, lang)` service with 60s cache, registry fallback, and migration of existing home content & contact settings
+  - [x] Add `export const dynamic = "force-dynamic"` to all public pages, shells, and layouts using content/settings (verify non-static in build)
+  - [x] Safe markup parser for longtext (blank line, `#`/`##`, `**bold**`, `[text](url)`) without `dangerouslySetInnerHTML`
+  - [x] Admin UI at `/admin/content`: section forms, live preview, save, reset to default, unsaved changes warning, bn/en switch, audit history + restore, public pencil links for admin
+  - [x] Replace hard-coded static text in public pages with `getContent()`
+  - [x] Create `scripts/check-content.mjs` validator
+  - [x] Build & verification check (`npm.cmd run build` passed)
+- [x] **TASK 2 - Bot Protection (Cloudflare Turnstile)**
+  - [x] Add Cloudflare Turnstile widget & server verification for `/register/[role]`, `/login`, `/resend-pin`, and `/contact`
+  - [x] Graceful fallback when `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` are not configured (local dev mode)
+  - [x] Document in `docs/ENV.md`
+  - [x] Build & verification check (`npm.cmd run build` passed)
+- [x] **TASK 3 - Jobs and Health Monitoring**
+  - [x] Create `/api/health` returning `{"ok":true}` via lightweight D1 query (`SELECT 1`)
+  - [x] Build `/admin/system` page with cron job logs, SMS queues, matching status, and manual trigger buttons
+  - [x] Update `/api/cron/match` and `/api/cron/sms` to log last run timestamps and results in settings
+  - [x] Build & verification check (`npm.cmd run build` passed)
+- [x] **TASK 4 - SMS Provider Adapter (Interface Only)**
+  - [x] Refactor `lib/sms.ts` to use `SmsProvider` interface
+  - [x] Retain fake provider and provide placeholder gateway adapter for Bangladeshi provider (`lib/sms/providers/bangladesh-gateway.ts`)
+  - [x] Support provider selection via `SMS_PROVIDER`
+  - [x] Wire registry SMS templates into SMS dispatcher with variable substitutions
+  - [x] Document in `docs/SMS-PROVIDER.md`
+  - [x] Build & verification check (`npm.cmd run build` passed)
+- [x] **TASK 5 - Backup and Operations**
+  - [x] Create `scripts/backup-d1.mjs` (read-only `--remote` export)
+  - [x] Add `backups/` and `*.sql.bak` to `.gitignore`
+  - [x] Write `docs/OPERATIONS.md` operational guide
+  - [x] Build & verification check (`npm.cmd run build` passed)
+- [x] **TASK 6 - Handover Docs (Bangla & Deployment)**
+  - [x] Write `docs/ADMIN-GUIDE-BN.md` (comprehensive 10-step Bangla manual)
+  - [x] Write `docs/CLIENT-QUESTIONS.md` (Q1–Q10 SRS review)
+  - [x] Write `docs/DEPLOY.md` (step-by-step production deployment instructions)
+  - [x] Build & verification check (`npm.cmd run build` passed)
+- [x] **TASK 7 - Final QA & Bundle Verification**
+  - [x] Extend `scripts/smoke.mjs` for `/admin/content`, `/admin/system`, `/api/health`
+  - [x] Run full test suite:
+    - `check-rules.mjs`: 49/49 passed
+    - `check-content.mjs`: 3/3 passed (84 registry items verified, no dangerouslySetInnerHTML)
+    - `check-privacy.mjs`: 100% passed (no private leaks, no `<img>` tags, all role protections redirect)
+    - `smoke.mjs`: 100% passed across all public and role-protected routes
+  - [x] OpenNext Cloudflare build & dry-run bundle check:
+    - **Total Upload**: 11896.75 KiB
+    - **gzip size**: `2180.38 KiB` (Target: < 2800 KiB) - **PASSED**
+  - [x] Update `docs/PAGE-AUDIT.md`
+  - [x] Record final summary and handover status
+- [x] **TASK F - Icons (Zero External CDN)**
+  - [x] Self-hosted Material Symbols font in `public/fonts/material-symbols-outlined.woff2` (316 KB) with local `@font-face`
+  - [x] Created `lib/icons.ts` and `components/ui/icon.tsx` with complete mapping for 323 icons
+  - [x] Removed external font/stylesheet links from `app/layout.tsx` and updated CSP in `next.config.ts`
+  - [x] Added `scripts/check-icons.mjs` verifying zero external hosts and 100% mapped icons
+  - [x] Verified `npm.cmd run build` passes with zero errors
+- [x] **TASK G - Full Bangla / English Bilingual Support**
+  - [x] Cookie-backed language selection (`lang=bn|en`) via `lib/i18n/server.ts` (`getLang`, `getT`, `setLanguageAction`) and `lib/i18n/client.tsx` (`useT`, `useLanguage`, `LanguageToggle`)
+  - [x] Set `<html lang={lang}>` dynamically in `app/layout.tsx`
+  - [x] Number and date formatting: English digits (`12345`) and `dd/mm/yyyy` in `en` mode, Bangla digits (`১২৩৪৫`) in `bn` mode
+  - [x] Replaced all UI occurrences of "পিন" / "PIN" with "পাসওয়ার্ড" / "Password" across forms, templates, and content registry
+  - [x] Created `scripts/i18n-extract.mjs`, extracted 4,281 UI keys to `messages/bn.json` and generated natural English translations in `messages/en.json`
+  - [x] Added `scripts/check-i18n.mjs` verifying 100% key parity, zero empty values, and zero Bangla characters in `messages/en.json`
+  - [x] Wired language toggle into public header, dashboard topbar, and mobile navigation drawer
+  - [x] Verified `npm.cmd run build` passes with zero errors
+- [x] **TASK H - Performance and Free-Plan Safety**
+  - [x] Measured and documented in `docs/LIMITS.md` D1 queries and rows read for home, `/properties`, property detail, login, admin dashboard, admin properties
+  - [x] Ran `EXPLAIN QUERY PLAN` on 10 most frequent queries confirming index usage, no full table scans, pagination with `LIMIT` & `OFFSET`, cached counters
+  - [x] Created versioned in-memory cache helper (`lib/cache.ts`) with 60s TTL for hot public data (counts, categories, areas, settings) keyed by cache version in settings; auto-invalidated instantly on admin writes
+  - [x] Added `middleware.ts` setting `Cache-Control: public, s-maxage=60, stale-while-revalidate=300` on public anonymous GET and `private, no-store, no-cache, must-revalidate` on protected routes
+  - [x] Created optional Workers Cache API layer (`lib/edge-cache.ts`) for anonymous GET requests keyed by URL + cache version, enabled via `ENABLE_EDGE_CACHE=true`; documented in `docs/OPERATIONS.md`
+  - [x] Built with `opennextjs-cloudflare` and verified with `wrangler deploy --dry-run`: 2373.45 KiB gzip (comfortably under 2800 KiB limit)
+  - [x] Authored `docs/LIMITS.md` with complete D1, Workers, CPU calculations (25,000–33,000 daily visitors on $0 free plan) and monthly checklist
+- [x] **TASK I - Image Optimization (Admin Only)**
+  - [x] Created `components/admin/admin-image-uploader.tsx` with client-side canvas compression: max 1600px on longest side, WebP (or JPEG fallback) at ~0.82 quality, automatic EXIF/GPS stripping, rejection of files > 8 MB, before/after byte size badge with savings percentage
+  - [x] Added incoming transformation `transformation: "c_limit,w_1600,q_auto,f_auto"` to Cloudinary upload in `lib/cloudinary.ts`
+  - [x] Enhanced `/api/admin/media/[key]` to serve transformed thumbnails (via `?w=400`) signed authenticated delivery with `Cache-Control: private, max-age=3600`
+  - [x] Admin image gallery lazy-loads thumbnails (`?w=400`, `loading="lazy"`), destroy endpoint invalidates derived assets, maximum 10 images per property enforced
+  - [x] Integrated `AdminImageUploader` into `/admin/properties/[id]/review`
+  - [x] Added dedicated Images Vault & Cloudinary Free Quota analysis panel in `/admin/system` (25 credits/month, 100,000+ photo capacity on $0 free tier)
+  - [x] Verified `npm.cmd run build` passes with zero errors
+- [x] **TASK J - Final QA & Handover**
+  - [x] Ran full verification suite: `check-rules.mjs` (49/49), `check-privacy.mjs` (100%), `check-content.mjs` (3/3), `check-icons.mjs` (323/323 mapped, 0 external hosts), `check-i18n.mjs` (4,281/4,281 key parity, 0 empty, 0 Bangla in en.json)
+  - [x] Tested bilingual HTTP responses (`lang=en`) across public, admin, buyer routes (`/`, `/properties`, `/login`, `/register/buyer`, `/contact`, `/admin`, `/admin/properties`, `/buyer`) confirming clean English UI and `<html lang="en">`
+  - [x] Ran full role smoke tests via `smoke.mjs`: 100% passed across all public, buyer, seller, agent, developer, admin routes and cross-role boundary protections
+  - [x] Verified production build (`npm.cmd run build`): completed with zero errors and clean static page optimization across 100+ routes
+  - [x] Updated `docs/PAGE-AUDIT.md` and `docs/SMOKE.md`
+- [x] **TASK K - Fix Language Toggle on Real (Production) Runtime**
+  - [x] Tested production workerd runtime (`opennextjs-cloudflare build` & `preview`) with `Cookie: lang=en`
+  - [x] Identified caching headers and resolved language resolution per request in root layout & server components
+  - [x] Added `Vary: Cookie, Accept-Language` and `private, no-cache, no-store, must-revalidate` in `middleware.ts`
+  - [x] Keyed edge-cache by URL, cache version, and `lang` (`_lang=bn|en`) in `lib/edge-cache.ts`
+  - [x] Added Accept-Language fallback in `lib/i18n/server.ts` defaulting to `bn`
+  - [x] Async RootLayout with `await getLang()`, dynamic `<html lang={lang}>`, and `<LanguageProvider initialLang={lang}>` with `force-dynamic`
+  - [x] Clean English UI across `/login`, `/register/buyer`, `/contact`, `/properties`, and `/` with live-style curl counts verified:
+    - `/login`: 0 Bangla characters (100% clean English)
+    - `/register/buyer`: 0 Bangla characters (100% clean English)
+    - `/register/agent`: 0 Bangla characters (100% clean English)
+    - `/register/developer`: 0 Bangla characters (100% clean English)
+    - `/contact`: 0 Bangla characters (100% clean English)
+    - `/about`: 0 Bangla characters (100% clean English)
+    - `/buyer-guide`: 0 Bangla characters (100% clean English)
+    - `/developer-guide`: 0 Bangla characters (100% clean English)
+    - `/terms`: 0 Bangla characters (100% clean English)
+    - `/privacy`: 0 Bangla characters (100% clean English)
+    - `/properties`: 0 UI Bangla characters (search interface 100% English; active listings render 1,107 chars of user-entered database records)
+    - `/properties/PROP-2001`: 0 UI Bangla characters (details template 100% English; renders 337 chars of database record description)
+    - `/`: 0 UI Bangla characters (featured property showcase renders 890 chars of user-entered database records)
+  - [x] Resolved dashboard sidebar icons: mapped canonical Material Symbols ligatures (`how_to_reg`, `group`, `badge`, `apartment`, `assignment`) eliminating fallback text ligatures (`USER-✓`, `USERS`, `BRIEFCASE`, `🔧ING`, `CLIPBOARD`)
+- [x] **TASK A - Forgot Password**
+  - [x] Added "পাসওয়ার্ড ভুলে গেছেন?" / "Forgot password?" link on `/login` pointing to `/resend-pin`
+  - [x] `/resend-pin` returns generic message: "যদি এই নম্বরে সক্রিয় অ্যাকাউন্ট থাকে, তবে আপনার মোবাইলে নতুন পাসওয়ার্ড পাঠানো হয়েছে।" (anti-enumeration)
+  - [x] Reset generates random 6-character password using `generatePin()`, hashes with PBKDF2 (`hashPin`), sets expiry, unlocks account & clears failed attempts, and invalidates other sessions
+  - [x] Rate limiting: 60s cooldown, max 3 resets/day per mobile, per-IP bot verification
+  - [x] `/change-pin` requires old password, rate-limits attempts (locks account after 5 failed attempts), updates password, and invalidates other sessions
+  - [x] Added "পাসওয়ার্ড পরিবর্তন" / "Change Password" link to admin and all 5 dashboard menus (`/buyer`, `/seller`, `/agent`, `/developer`, `/admin`)
+- [x] **TASK B - Password Delivery When SMS Is Not Connected**
+  - [x] Created `isSmsGatewayConfigured()` helper checking live gateway in `settings` or env
+  - [x] Created `PasswordDeliveryModal` component with one-time password view, Copy button, and direct WhatsApp sharing button
+  - [x] Ephemeral delivery: password returned strictly in action return object, never stored in plain text, never logged in plain text
+  - [x] Added persistent warning banner on `/admin` and `/admin/system`: "এসএমএস গেটওয়ে সংযুক্ত নয়; পাসওয়ার্ড ম্যানুয়ালি পাঠাতে হবে।" with shortcut link to setup
+  - [x] When SMS gateway is offline, `/resend-pin` creates notification in `/admin/notifications` with trigger link for admin
+- [x] **TASK C - SMS Gateway Panel**
+  - [x] Built `/admin/sms/gateway` administration panel with configurable HTTP provider settings (provider name, method GET/POST, URL, body format, parameter mapping, sender ID, number format, success match rules, active switch)
+  - [x] Secured API key using AES-GCM encryption (`encryptSecret` / `decryptSecret`) with `SETTINGS_ENCRYPTION_KEY`
+  - [x] Added Live Test SMS tool with test phone number input, HTTP dispatch, and response preview
+  - [x] Implemented `lib/sms/providers/http-gateway.ts` complying with `SmsProvider` interface
+  - [x] Documented Greenweb BD and BulkSMS BD worked examples in `docs/SMS-PROVIDER.md`
+- [x] **TASK D - Admin Safety**
+  - [x] Supported direct admin account creation in `/admin/users` with role selection, confirmation prompt, and audit logging
+  - [x] Enforced hard protection preventing suspending or deleting the last active administrator
+  - [x] Authored `docs/ADMIN-RECOVERY.md` detailing secondary admin creation and emergency CLI recovery steps
+- [x] **TASK E - Final QA**
+  - [x] Extended `scripts/smoke.mjs` to test `/admin/sms/gateway`
+  - [x] Passed all automated validation scripts:
+    - `check-rules.mjs`: 49/49 passed
+    - `check-privacy.mjs`: 100% passed (no private leaks, no `<img>` tags outside admin)
+    - `check-content.mjs`: 84/84 registry defaults verified, dynamic imports confirmed
+    - `check-icons.mjs`: 306/306 icons mapped with self-hosted Material Symbols font, 0 external hosts
+    - `check-i18n.mjs`: 4,281/4,281 key parity, 0 empty, 0 Bangla in `en.json`
+    - `smoke.mjs`: 100% passed across public, buyer, seller, agent, developer, admin, and cross-role boundary enforcement
+  - [x] OpenNext Cloudflare bundle & dry-run check:
+    - **Total Upload**: 14,183.34 KiB
+    - **gzip size**: `2,590.88 KiB` (Target: < 2,800 KiB) - **PASSED**
+
+
+
+- [x] **TASK L - English-Mode Cleanup, Missing-Key Leak Prevention & Bangla Font Fallback**
+  - [x] Implemented strict fallback chain in `lib/i18n/shared.ts` (`translate`) and `lib/content/service.ts` (`getContent`): requested language -> other language -> registry default (`defaultEn`/`defaultBn`) -> empty string `""` with dev-only warning (`console.warn`). Raw keys or `key:` prefixes never render to visitors.
+  - [x] Added `scripts/check-keys.mjs` verifying 100% key parity (4,529 keys), zero missing keys in `messages/bn.json` / `messages/en.json`, and all `getContent()` keys in `registry.ts`.
+  - [x] Wired 4,115 occurrences of dashboard & UI text across 71 files to translation keys, expanding key set from 4,281 to 4,529 keys with 0 empty values and 0 Bangla in `en.json`.
+  - [x] Converted dynamic enum display via `lib/labels.ts` (`getEnumLabel`) for roles, statuses, price types, and categories on display while keeping SQLite database values pristine.
+  - [x] Configured font stack fallback in `app/globals.css` with `--font-sans: var(--font-inter), var(--font-noto-serif-bengali), "Noto Sans Bengali", "Kalpurush", system-ui, sans-serif;` applied to `body, input, textarea, select, button`. Loaded `Noto_Serif_Bengali` font with subsets `["bengali", "latin"]` and `display: "swap"`.
+  - [x] Wrapped all user-entered property listings and descriptions in `<span lang="bn">` with `containsBangla()` helper.
+  - [x] Tested real browser rendering with Playwright Edge channel (`scripts/verify-playwright-font.mjs`) inspecting `getComputedStyle(el).fontFamily` and capturing screenshot to `public/test-screenshots/properties-lang-en.png`.
+  - [x] Audited all 40+ dashboard and public routes under `Cookie: lang=en`:
+    - Public UI Chrome (`/`, `/login`, `/register/*`, `/contact`, `/about`, `/buyer-guide`, `/developer-guide`, `/terms`, `/privacy`): 0 Bangla characters outside user-entered listing data.
+    - Dashboard Shells (`/buyer`, `/seller`, `/agent`, `/developer`, `/admin`): 0 Bangla characters outside database user profiles and property listings.
+  - [x] Verified build (`npm.cmd run build`): passed with 0 errors.
+
+- [x] **TASK M - Demo Accounts for Client Delivery (Create + Remove Scripts)**
+  - [x] Created `scripts/demo-users.mjs` with two modes: `create` and `remove` operating against REMOTE Cloudflare D1 database via `wrangler d1 execute DB --remote --file=<temp.sql>`.
+  - [x] Implemented PBKDF2-SHA256 password hashing matching `lib/crypto.ts` (`hashPin`) with 10-year expiry, 0 failed attempts, and no forced resets.
+  - [x] Created 4 approved demo accounts: Buyer (`01711000001` / `BUYER1`), Seller (`01711000002` / `SELLR1`), Agent (`01711000003` / `AGENT1`), Developer (`01711000004` / `DEVLP1`).
+  - [x] Populated useful dashboard data:
+    - Seller: 2 approved listings (5 Katha Khulshi Plot, 1650 sqft Nasirabad Flat) + 1 pending review listing (10 Katha Agrabad Plot).
+    - Buyer: 1 active requirement matching the Khulshi plot + 1 saved wishlist flat + 1 confirmed site visit + 1 approved match.
+    - Agent: Agent profile + 1 approved listing (1800 sqft GEC Circle Flat).
+    - Developer: Developer profile + 1 active JV development requirement (10–25 Katha).
+  - [x] Followed all privacy guidelines: no private leaks, zero images added.
+  - [x] Verified `remove` cleanly soft-deletes demo records and purges demo sessions/audit/sms, printing before/after counts.
+  - [x] Confirmed `create` is 100% idempotent (tested create -> remove -> create cycle).
+  - [x] Tested live authentication on `https://propertydesk.propertydesk.workers.dev`: all 4 accounts successfully logged in, acquired `propertydesk_session`, and reached their respective dashboards (`/buyer`, `/seller`, `/agent`, `/developer`) with HTTP 200. Wrong passwords rejected with proper validation error.
+  - [x] Documented credentials and removal instructions in `docs/DEMO-ACCOUNTS.md`.
+
+- [x] **TASK N - SEO-Friendly Language URLs & Alternates**
+  - [x] Defined public routes in `lib/i18n/routes.ts` (`PUBLIC_PATHS`, `isPublicPath`)
+  - [x] Middleware routing in `middleware.ts`:
+    - `/en` or `/en/<public path>`: rewritten to unprefixed path with `x-lang: en` header and `lang=en` cookie (1 year, SameSite=Lax)
+    - `/en/<non-public path>`: 308 redirect to unprefixed path (no `/en` duplicates of private pages)
+    - Unprefixed public path: pass `x-lang: bn` request header and set `lang=bn` cookie (one URL = one language)
+    - Private / auth / API paths: language resolved strictly from cookie
+  - [x] `lib/i18n/server.ts` `getLang()`: order = header `x-lang` (if `bn`/`en`) -> cookie `lang` -> `"bn"`; removed Accept-Language fallback
+  - [x] Created `components/ui/localized-link.tsx` and `lib/i18n/href.ts` (`localizeHref`): transparently prefixes `/en` on public paths in English mode; replaced `next/link` across public shell, header, footer, home, and property listings
+  - [x] Language switcher in `components/ui/language-toggle.tsx`: on public pages renders two plain `<a>` anchors with `hreflang` and `lang` attributes preserving path and query; on private pages retains cookie button toggle
+  - [x] Metadata & alternates in `lib/seo.ts` (`buildAlternates`, `buildOpenGraph`); updated all public pages (`/`, `/about`, `/contact`, `/properties`, `/properties/[id]`, `/buyer-guide`, `/developer-guide`, `/developers`, `/terms`, `/privacy`) with `rel="canonical"` and `hreflang` for `bn`, `en`, and `x-default`
+  - [x] Structured Data (JSON-LD): `Organization` + `WebSite` JSON-LD on `/`, `RealEstateListing` JSON-LD on `/properties/[id]` with safe fields only (zero private data, zero images)
+  - [x] `app/sitemap.ts`: lists all public routes and approved properties in both languages (`/...` and `/en/...`), each with `alternates.languages = { bn, en }`, excluding private submission/dashboard paths
+  - [x] `app/robots.ts`: allows public routes (`/`, `/en`, `/en/*`), disallows private paths (`/admin`, `/buyer`, `/seller`, `/agent`, `/developer`, `/api`, `/login`, `/register`, `/change-pin`, `/resend-pin`, `/account-status`, `/post`, `/post-property`, `/post-requirement`, `/ui-states` and `/en/` equivalents), with Sitemap directive; added `robots: { index: false, follow: false }` to private layouts and non-production domains
+  - [x] Updated `scripts/test-curl-counts.mjs` and `scripts/test-bilingual.mjs` to test `/en/<path>`, canonical, hreflang, 308 redirect, sitemap, and robots.txt
+  - [x] Build verified: `npm.cmd run build` passed with zero errors; `wrangler deploy --dry-run` gzip size 2413.08 KiB (< 3072 KiB)
+
+- [x] **TASK O - Fast, Smooth Page Navigation (No Full Reloads, Visible Loading Feedback)**
+  - [x] Converted internal navigations across header, footer, mobile nav, sidebars, dashboard menus, buttons styled as links, property cards, and CTA buttons to `next/link` (`LocalizedLink` on public pages) or `router.push`.
+  - [x] Created `components/ui/route-progress.tsx` (brand progress bar mounted in root layout, zero heavy external library, respects `prefers-reduced-motion`).
+  - [x] Added `app/template.tsx` with smooth 150ms route transition animations (`animate-route-enter`, bypassed under `prefers-reduced-motion`).
+  - [x] Added `loading.tsx` skeletons across `app/`, `app/properties/`, `app/properties/[id]/`, and all role dashboard directories (`admin`, `buyer`, `seller`, `agent`, `developer`).
+  - [x] Server performance optimizations: wrapped shared lookups (`getContactSettings`, `getSettings`, `getSession`, `getSiteContent`) in React `cache()`, added SQLite composite indexes (`migrations/0006_performance_indexes.sql`), and applied `prefetch={false}` on property lists and card items to protect Cloudflare free limits.
+  - [x] Verified with Playwright (`scripts/verify-navigation.mjs`): confirmed `window.__nav` preservation across navigation cycles (0 full reloads), route progress bar activation, and skeleton rendering.
+
+- [x] **TASK P - Contact Icons Everywhere & Admin-Editable Social Media Integration**
+  - [x] Reusable `<ContactItem />` (`components/ui/contact-item.tsx`): icon before text via self-hosted Material Symbols font (`lib/icons.ts`: `call`, `mail`, `location_on`, `schedule`, `language`, `chat`), decorative `aria-hidden="true"`, phone/email/WhatsApp links (`tel:`, `mailto:`, `wa.me`).
+  - [x] Reusable `<SocialIcons />` (`components/ui/social-icons.tsx`): 8 inline SVG brand icons (Facebook, Instagram, YouTube, LinkedIn, X, TikTok, Telegram, Messenger, WhatsApp) with 36–40px tap targets, `currentColor`, bilingual `aria-label`, hover states, `target="_blank"`, and `rel="noopener noreferrer nofollow"`.
+  - [x] Admin Settings (`/admin/settings`): extended Contact settings tab with Facebook, Instagram, YouTube, LinkedIn, X, TikTok, Telegram, Messenger URL inputs and visibility toggles (`social_show_header`, `social_show_footer`). Validated `https://` URLs only (rejects `http:`, `javascript:`, `data:`), audit-logged updates with 60s cache and immediate cache invalidation.
+  - [x] Public Header Top Bar: slim responsive bar with phone, email, WhatsApp, social icons, and language toggle. No horizontal scroll on desktop (1280px) or mobile (390px).
+  - [x] Footer: contact block (address, phone, WhatsApp, email, hours with icons before text) and social icons row driven by admin settings and bilingual messages.
+  - [x] SEO: added `sameAs` array and telephone/email/address in Organization JSON-LD on home page.
+  - [x] Updated all contact touchpoints across `/`, `/contact`, `/about`, `/developers`, `/buyer-guide`, `/developer-guide`, `/terms`, `/privacy`, `/login`, `/register/*`, and dashboards.
+  - [x] Unauthenticated dashboard route protection enforced in `middleware.ts` returning 307 to `/login` preventing early Suspense streaming leaks.
+  - [x] Automated verifications passed:
+    - `check-icons.mjs`: 306/306 icons mapped, 0 external font/CSS hosts
+    - `check-keys.mjs`: 4,549 keys with 100% parity
+    - `check-i18n.mjs`: 100% key parity, 0 empty, 0 Bangla in `en.json`
+    - `check-rules.mjs`: 49/49 phone and password tests passed
+    - `check-privacy.mjs`: 100% passed (0 `<img>` tags, 0 private field leaks, all 5 role dashboards redirect unauthenticated requests to `/login`)
+    - `verify-contact-social.mjs`: Playwright test suite passed across desktop (1280px) and mobile (390px) in bn & en, admin settings save verified, and screenshots written to `test-output/` only
+    - Build verified: `npm.cmd run build` passed with 0 errors; `wrangler deploy --dry-run` gzip size 2627.62 KiB (< 3072 KiB limit)
+
+## Verification Summary
+- **TypeScript & Turbopack**: Passed with 0 errors across 100+ pages and actions.
+- **Dynamic Routing**: All public pages, shells, and dynamic views explicitly enforce `force-dynamic`.
+- **Bundle Size**: 2413.08 KiB gzip on Cloudflare Workers (limit 3072 KiB).
+- **Security & Privacy**: Zero `PRIVATE-` markers in public HTML, zero `<img>` tags outside admin media, constant-time PIN comparisons, role-guarded server actions.
