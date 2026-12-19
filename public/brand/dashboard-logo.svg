@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 185 36" width="185" height="36" fill="none">
+  <rect x="2" y="4" width="28" height="28" rx="7" fill="#0D9488"/>
+  <path d="M16 9L9 13V22C9 25 12 27.2 16 28C20 27.2 23 25 23 22V13L16 9Z" fill="#0F2A4A" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="38" y="23" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="16" letter-spacing="-0.4">PropertyDesk</text>
+  <text x="148" y="23" fill="#5EEAD4" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="9" letter-spacing="0.8">OS</text>
+</svg>
