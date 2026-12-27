@@ -4,14 +4,14 @@
 
 **Bilingual (BN / EN) Full-Stack Real Estate Exchange, Automated Matching Engine & Deal Pipeline CRM**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-propertydesk.mehedi--it--solution.workers.dev-0D9488?style=for-the-badge&logo=cloudflare&logoColor=white)](https://propertydesk.mehedi-it-solution.workers.dev)
-[![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
-[![Cloudflare D1](https://img.shields.io/badge/Cloudflare-D1%20SQLite-F38020?style=flat-square&logo=sqlite&logoColor=white)](https://developers.cloudflare.com/d1/)
-[![Drizzle ORM](https://img.shields.io/badge/Drizzle-ORM-C5F74F?style=flat-square)](https://orm.drizzle.team/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![GitHub Actions](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?style=flat-square&logo=github-actions&logoColor=white)](https://github.com/mehedi-it/propertydesk/actions)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-propertydesk.mehedi--it--solution.workers.dev-7C3AED?style=for-the-badge&logo=cloudflare&logoColor=white)](https://propertydesk.mehedi-it-solution.workers.dev)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-6D28D9?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-7C3AED?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-5B21B6?style=flat-square&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
+[![Cloudflare D1](https://img.shields.io/badge/Cloudflare-D1%20SQLite-5B21B6?style=flat-square&logo=sqlite&logoColor=white)](https://developers.cloudflare.com/d1/)
+[![Drizzle ORM](https://img.shields.io/badge/Drizzle-ORM-7C3AED?style=flat-square)](https://orm.drizzle.team/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-6D28D9?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![GitHub Actions](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-5B21B6?style=flat-square&logo=github-actions&logoColor=white)](https://github.com/mehedi-it/propertydesk/actions)
 
 *An integrated, privacy-first platform for property buying, selling, joint-venture land development, and deal handover — engineered for edge performance on Cloudflare Workers & D1.*
 
@@ -109,16 +109,30 @@ npx tsc --noEmit
 npm run build
 npx opennextjs-cloudflare build
 ```
-
----
-
-## Maintainers & Contributors
-
-- **[@mehedi-it](https://github.com/mehedi-it)** — Project Owner & Technical Lead ([Mehedi IT Solution](https://mehediit.com))
-- **[@mdmehedisheikh](https://github.com/mdmehedisheikh)** — Contributor & Collaborator
-
 ---
 
 <div align="center">
-  <sub>Technical Partner: <a href="https://mehediit.com">Mehedi IT Solution</a> • Chawkbazar, Chattogram, Bangladesh</sub>
+
+## Engineered by Mehedi IT Solution — Enterprise Cloud & Edge SaaS Studio
+
+[![Mehedi IT Solution](https://img.shields.io/badge/Mehedi%20IT%20Solution-Enterprise%20Engineering-7C3AED?style=for-the-badge)](https://mehediit.com)
+[![GitHub Portfolio](https://img.shields.io/badge/GitHub%20Portfolio-@mehedi--it-6D28D9?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mehedi-it)
+[![Lead Architect](https://img.shields.io/badge/Lead%20Architect-@mdmehedisheikh-5B21B6?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mdmehedisheikh)
+
+**Looking to deploy this solution for your organization or build a custom enterprise platform?**  
+We deliver production-grade Cloud SaaS, Next.js / React edge applications, and custom ERP/CRM systems tailored to your business workflow.
+
+[![Call Now](https://img.shields.io/badge/Call-%2B8801788326333-7C3AED?style=flat-square&logo=phone&logoColor=white)](tel:+8801788326333)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-%2B8801788326333-6D28D9?style=flat-square&logo=whatsapp&logoColor=white)](https://wa.me/8801788326333)
+[![Email Sales](https://img.shields.io/badge/Email-sales%40mehediit.com-7C3AED?style=flat-square&logo=gmail&logoColor=white)](mailto:sales@mehediit.com)
+[![Visit Website](https://img.shields.io/badge/Website-mehediit.com-5B21B6?style=flat-square&logo=google-chrome&logoColor=white)](https://mehediit.com)
+
+| Direct Contact Channel | Details |
+| :--- | :--- |
+| **Call / Hotline** | [`+8801788326333`](tel:+8801788326333) |
+| **WhatsApp** | [`+8801788326333`](https://wa.me/8801788326333) |
+| **Sales & Business Email** | [`sales@mehediit.com`](mailto:sales@mehediit.com) |
+| **Official Website** | [`https://mehediit.com`](https://mehediit.com) |
+| **GitHub Portfolio** | [`github.com/mehedi-it`](https://github.com/mehedi-it) · Lead Architect: [`@mdmehedisheikh`](https://github.com/mdmehedisheikh) |
+
 </div>
